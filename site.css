@@ -1,0 +1,138 @@
+/* Layout for the JAWEdwards domain pages.
+ *
+ * Sits on brand/web/jawedwards.css, which supplies the tokens, the type, base element styles and
+ * the light/dark and graphite (.jae-mono) switches. Use its roles (--bg, --ink, --accent…) and
+ * --jae-* tokens only, never raw colours, so dark mode and graphite keep working.
+ */
+
+html { height: 100%; }
+body { min-height: 100%; display: flex; flex-direction: column; }
+
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--jae-radius); }
+
+/* The signature rule: the logo's colours in one line, once per page. */
+.rule { flex: none; height: 4px; background: var(--rule); }
+
+main {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(var(--jae-space) * 9) calc(var(--jae-space) * 3);
+}
+.intro { width: 100%; max-width: 680px; text-align: center; }
+.intro p { margin-left: auto; margin-right: auto; }
+
+/* The stacked logo is the page's h1: a landing page is a cover, where the stacked form belongs. */
+.intro .logo-heading { margin: 0 0 calc(var(--jae-space) * 6); line-height: 0; }
+.logo { display: inline-block; height: 176px; width: auto; }
+.logo-mark { display: inline-block; height: 72px; width: auto; }
+
+.kicker {
+  margin: 0 0 var(--jae-space);
+  font-size: var(--jae-text-xs); font-weight: 600; line-height: 1.6; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.lede { margin: 0 0 calc(var(--jae-space) * 4); max-width: 34em; font-size: var(--jae-text-lg); line-height: 1.5; text-wrap: balance; }
+
+/* The hub's routes to the other sites. */
+.routes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: calc(var(--jae-space) * 2);
+  margin: 0 0 calc(var(--jae-space) * 5); padding: 0; list-style: none; text-align: left;
+}
+.routes li { max-width: none; }
+.routes a {
+  display: block; box-sizing: border-box; height: 100%;
+  padding: calc(var(--jae-space) * 2.5) calc(var(--jae-space) * 3);
+  border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--jae-radius);
+  background: var(--bg); color: var(--ink); text-decoration: none;
+}
+.routes a:hover { border-color: var(--accent); background: var(--accent-tint); }
+.routes .title { display: block; margin-bottom: calc(var(--jae-space) / 2); font-size: var(--jae-text-lg); font-weight: 600; color: var(--heading); }
+.routes .what { display: block; font-size: var(--jae-text-sm); color: var(--fg-muted); }
+.routes .domain { display: block; margin-top: calc(var(--jae-space) * 1.5); font-size: var(--jae-text-sm); font-weight: 600; color: var(--accent); }
+
+/* Email as a visible, copyable address that is also a link: no form, no script. */
+.contact {
+  display: inline-block; padding: calc(var(--jae-space) * 1.5) calc(var(--jae-space) * 2.5);
+  border: 1px solid var(--accent); border-radius: var(--jae-radius);
+  font-weight: 600; text-decoration: none;
+}
+.contact:hover { background: var(--accent); color: var(--on-accent); }
+
+
+footer {
+  flex: none; padding: calc(var(--jae-space) * 3);
+  border-top: 1px solid var(--border);
+  font-size: var(--jae-text-xs); color: var(--fg-subtle); text-align: center;
+}
+footer p { max-width: none; margin: 0; }
+footer nav { margin-bottom: var(--jae-space); }
+footer nav a { margin: 0 var(--jae-space); color: var(--fg-muted); text-decoration: none; }
+footer nav a:hover { color: var(--accent); text-decoration: underline; }
+footer nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+/* ---- Content pages: a header with the wordmark, then sections (jawedwards.com.au) ---- */
+
+.wrap { box-sizing: border-box; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 calc(var(--jae-space) * 3); }
+
+.site-header { flex: none; border-bottom: 1px solid var(--border); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--jae-space) * 3); min-height: 72px; }
+.site-header .brand { display: flex; line-height: 0; }
+.wordmark { height: 22px; width: auto; }   /* the wordmark at 18-24 px; the mark alone on mobile */
+.site-header nav a { margin-left: calc(var(--jae-space) * 3); font-size: var(--jae-text-sm); font-weight: 600; color: var(--fg-muted); text-decoration: none; }
+.site-header nav a:hover { color: var(--accent); }
+
+main.page { display: block; padding: 0; }
+.page section { padding: calc(var(--jae-space) * 9) 0; }
+.page .hero { padding: calc(var(--jae-space) * 11) 0 calc(var(--jae-space) * 3); }
+.page h2 { margin: 0 0 calc(var(--jae-space) * 4); }
+
+.hero h1 { margin: 0 0 calc(var(--jae-space) * 3); max-width: 20em; font-size: var(--jae-text-3xl); line-height: 1.15; text-wrap: balance; }
+.hero .lede { margin: 0 0 calc(var(--jae-space) * 5); max-width: 36em; text-wrap: pretty; }
+
+.section-intro { margin: 0 0 calc(var(--jae-space) * 5); font-size: var(--jae-text-lg); line-height: 1.5; text-wrap: pretty; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--jae-space) * 2); margin: 0; padding: 0; list-style: none; }
+.cards li {
+  box-sizing: border-box; max-width: none; padding: calc(var(--jae-space) * 3);
+  border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--jae-radius);
+  background: var(--bg);
+}
+.cards h3 { margin: 0 0 var(--jae-space); }
+.cards p { margin: 0; color: var(--fg-muted); }
+
+/* A tinted band sets the evidence apart from the offer. */
+.band { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--jae-space) * 2); margin: 0 0 calc(var(--jae-space) * 5); }
+.stats div {
+  display: flex; flex-direction: column-reverse; justify-content: flex-end;
+  padding: calc(var(--jae-space) * 2.5) calc(var(--jae-space) * 3);
+  border: 1px solid var(--border); border-radius: var(--jae-radius); background: var(--bg);
+}
+.stats dd { margin: 0; font-size: var(--jae-text-3xl); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.stats dt { margin-top: calc(var(--jae-space) / 2); font-size: var(--jae-text-sm); color: var(--fg-muted); }
+
+.points { margin: 0; padding-left: 1.25em; }
+.points li { margin-bottom: calc(var(--jae-space) * 2); }
+.points li:last-child { margin-bottom: 0; }
+
+@media (max-width: 760px) {
+  .cards { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  main { padding: calc(var(--jae-space) * 6) calc(var(--jae-space) * 2.5); }
+  .intro .logo-heading { margin-bottom: calc(var(--jae-space) * 4); }
+  .logo { height: 128px; }
+  .lede { font-size: var(--jae-text-md); }
+  footer nav a { display: inline-block; margin: 0 var(--jae-space) calc(var(--jae-space) / 2); }
+  .wrap { padding: 0 calc(var(--jae-space) * 2.5); }
+  .site-header .wrap { min-height: 64px; }
+  .wordmark { height: 32px; }   /* the mark, swapped in by the <picture> */
+  .site-header nav a { margin-left: calc(var(--jae-space) * 2); }
+  .page section { padding: calc(var(--jae-space) * 6) 0; }
+  .page .hero { padding: calc(var(--jae-space) * 7) 0 calc(var(--jae-space) * 2); }
+  .hero h1 { font-size: var(--jae-text-2xl); }
+  .section-intro { font-size: var(--jae-text-md); }
+}
